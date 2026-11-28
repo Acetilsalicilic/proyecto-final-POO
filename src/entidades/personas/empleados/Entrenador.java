@@ -3,6 +3,7 @@ package entidades.personas.empleados;
 import entidades.actividades.Clase;
 import entidades.actividades.TipoClase;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Entrenador extends Empleado {
@@ -10,6 +11,18 @@ public class Entrenador extends Empleado {
     List<Clase> clases;
 
     public Entrenador(String nombre) {
-        super(nombre);
+        this(nombre, null);
     }
+
+    public Entrenador(String nombre, TipoClase tipoClase) {
+        super(nombre);
+        this.tipoClase = tipoClase;
+        this.clases = new ArrayList<>();
+    }
+
+    public TipoClase getTipoClase() { return tipoClase; }
+
+    public void setTipoClase(TipoClase tipoClase) { this.tipoClase = tipoClase; }
+
+    public List<Clase> getClases() { return clases; }
 }

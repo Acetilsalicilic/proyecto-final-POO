@@ -3,6 +3,7 @@ package ui.gui.admin;
 import entidades.personas.empleados.Administrador;
 import ui.gui.admin.clientes.SubmenuClientes;
 import ui.gui.admin.coaches.SubmenuCoach;
+import ui.gui.admin.entrenadores.SubmenuEntrenadores;
 import ui.gui.admin.membresias.SubmenuMembresias;
 import ui.gui.admin.usuarios.SubmenuUsuarios;
 import ui.gui.componentes.PantallaSplash;
@@ -16,6 +17,7 @@ public class VistaAdmin extends Vista {
         tabs.addTab("Membresías", new SubmenuMembresias());
         tabs.addTab("Clientes", new SubmenuClientes());
         tabs.addTab("Coach", new SubmenuCoach());
+        tabs.addTab("Entrenadores", new SubmenuEntrenadores());
         tabs.addTab("Usuarios", new SubmenuUsuarios());
     }
 }
