@@ -1,5 +1,6 @@
 package Calendario;
 
+import entidades.actividades.Actividad;
 import entidades.personas.empleados.Servicio;
 import java.time.LocalTime;
 

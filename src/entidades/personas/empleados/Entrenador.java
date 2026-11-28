@@ -25,4 +25,9 @@ public class Entrenador extends Empleado {
     public void setTipoClase(TipoClase tipoClase) { this.tipoClase = tipoClase; }
 
     public List<Clase> getClases() { return clases; }
+
+    public void agregarClase(Clase clase) {
+        if (clase != null && !clases.contains(clase))
+            clases.add(clase);
+    }
 }

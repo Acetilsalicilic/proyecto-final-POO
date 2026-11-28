@@ -2,7 +2,9 @@ package ui.gui;
 
 import entidades.personas.Persona;
 import entidades.personas.empleados.Administrador;
+import entidades.personas.empleados.Entrenador;
 import ui.gui.admin.VistaAdmin;
+import ui.gui.entrenador.VistaEntrenador;
 
 import javax.smartcardio.Card;
 import javax.swing.*;
@@ -27,6 +29,11 @@ public class GUI {
                     main.add(new VistaAdmin(adm), "vistaAdmin");
                     var mgr = (CardLayout) main.getLayout();
                     mgr.show(main, "vistaAdmin");
+                }
+                case Entrenador ent -> {
+                    main.add(new VistaEntrenador(ent), "vistaEntrenador");
+                    var mgr = (CardLayout) main.getLayout();
+                    mgr.show(main, "vistaEntrenador");
                 }
                 default -> JOptionPane.showMessageDialog(frame, "Error: no existe una vista para el tipo de usuario");
             }
