@@ -15,7 +15,8 @@ public class ServicioPersona implements IServicio<Persona>, ISuscriptor {
 
     private ServicioPersona() {
         servicios = List.of(
-                ServicioCoach.instancia()
+                ServicioCoach.instancia(),
+                ServicioAdministrador.getInstance()
         );
 
         // Suscribirse a todos lados
@@ -54,5 +55,6 @@ public class ServicioPersona implements IServicio<Persona>, ISuscriptor {
         lista.clear();
         for (var s : servicios)
             lista.addAll(s.getTodos());
+        notificarTodos();
     }
 }

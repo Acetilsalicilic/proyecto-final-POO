@@ -16,14 +16,6 @@ public class ServicioUsuarios implements IServicio<Usuario> {
     private final List<ISuscriptor> subs = new ArrayList<>();
 
     private ServicioUsuarios() {
-        agregar(
-                new Usuario("admin", "admin"),
-                new Administrador("Default")
-        );
-        agregar(
-                new Usuario("asd", "asd"),
-                new Coach("Raul")
-        );
     }
 
     public boolean existeUsuario(String usuario) {
@@ -62,6 +54,7 @@ public class ServicioUsuarios implements IServicio<Usuario> {
     public void agregar(Usuario e, Persona p) {
         lista.add(e);
         mappings.put(e, p);
+        notificarTodos();
     }
 
     @Override
