@@ -12,6 +12,8 @@ import ui.gui.componentes.PantallaCampos;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 
 /**
  * Vista de detalle de un espacio concreto. Muestra toda la información del
@@ -21,6 +23,7 @@ import javax.swing.JLabel;
  */
 public abstract class PantallaEspacioDetalle extends PantallaCampos {
     public static final int ANCHO = 15;
+    public static final long MANTENIMIENTO_TIMEOUT_MS = 3000;
 
     protected final Espacio espacio;
     private final Runnable enVolver;
@@ -45,10 +48,7 @@ public abstract class PantallaEspacioDetalle extends PantallaCampos {
         addFila(botonVolver);
 
         JButton botonMantenimiento = new JButton("Iniciar mantenimiento");
-        // TODO Implementar mantenimiento
-        botonMantenimiento.addActionListener(_ -> {
-            // TODO Implementar mantenimiento
-        });
+        botonMantenimiento.addActionListener(_ -> iniciarMantenimiento());
         addFila(botonMantenimiento);
     }
 
@@ -78,6 +78,26 @@ public abstract class PantallaEspacioDetalle extends PantallaCampos {
 
     protected static String nullSafe(String s) {
         return s == null ? "" : s;
+    }
+
+    /** Lanza un hilo con timeout; al terminar avisa (en el EDT) de que el mantenimiento finalizó. */
+    private void iniciarMantenimiento() {
+        String nombreEspacio = espacio.getNombreEspacio();
+        Thread hilo = new Thread(() -> {
+            try {
+                Thread.sleep(MANTENIMIENTO_TIMEOUT_MS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+            SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(
+                    this,
+                    "El mantenimiento ha finalizado para el espacio: " + nombreEspacio,
+                    "Mantenimiento",
+                    JOptionPane.INFORMATION_MESSAGE
+            ));
+        });
+        hilo.start();
     }
 
     /** Crea la vista de detalle específica para cada espacio concreto. */
