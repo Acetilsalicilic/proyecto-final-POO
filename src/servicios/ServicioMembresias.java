@@ -13,7 +13,6 @@ public class ServicioMembresias implements IServicio<Membresia> {
     public static ServicioMembresias instancia() { return instancia; }
 
     private ServicioMembresias() {
-        // TODO dummy data
     }
 
     @Override

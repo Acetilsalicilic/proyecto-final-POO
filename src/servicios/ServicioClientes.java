@@ -13,11 +13,8 @@ public class ServicioClientes implements IServicio<Cliente> {
     private List<ISuscriptor> subs = new ArrayList<>();
 
     private ServicioClientes() {
-        // TODO datos de prueba
-        lista.add(new Cliente("Dummy", null, null));
     }
 
-    // TODO implementar esto
     @Override
     public List<Cliente> getTodos() {
         return lista;
