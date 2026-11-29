@@ -18,5 +18,5 @@ public class MembresiaCliente {
     }
 
     public Membresia getMembresia() { return membresia; }
-    public void setMembresia(Membresia m) { this.membresia = membresia; }
+    public void setMembresia(Membresia m) { this.membresia = m; }
 }

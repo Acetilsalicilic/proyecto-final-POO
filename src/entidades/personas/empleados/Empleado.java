@@ -12,7 +12,6 @@ public class Empleado extends Persona {
     protected double salario;
     LocalTime horaEntrada;
     LocalTime horaSalida;
-    Usuario usuario;
 
     public Empleado(String nombre) {
         super(nombre);

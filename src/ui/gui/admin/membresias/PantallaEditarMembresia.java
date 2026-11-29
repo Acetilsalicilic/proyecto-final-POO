@@ -1,6 +1,7 @@
 package ui.gui.admin.membresias;
 
 import entidades.membresias.Membresia;
+import servicios.ServicioMembresias;
 import ui.gui.componentes.PantallaCampos;
 
 public class PantallaEditarMembresia extends PantallaCampos {
@@ -25,6 +26,8 @@ public class PantallaEditarMembresia extends PantallaCampos {
             membresia.setCostoBase(costoBase);
             membresia.setIncluyeCoach(incluyeCoach);
             membresia.setDescuentoTemporada(dctoTemporada);
+
+            ServicioMembresias.instancia().notificarTodos();
 
             asignarValores();
 
