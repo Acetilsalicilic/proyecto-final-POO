@@ -28,6 +28,14 @@ public class ServicioClase implements IServicio<Clase> {
                 .toList();
     }
 
+    public boolean existeEmpalme(Clase nueva, Entrenador entrenador) {
+        if (nueva == null || nueva.getEntrenador() != entrenador)
+            return false;
+
+        return getClasesDe(entrenador).stream()
+                .anyMatch(c -> c.seEmpalmaCon(nueva));
+    }
+
     @Override
     public void agregar(Clase e) {
         lista.add(e);

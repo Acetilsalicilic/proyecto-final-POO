@@ -9,8 +9,12 @@ import ui.gui.componentes.PantallaCampos;
 import ui.gui.componentes.Selector;
 
 import javax.swing.*;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 public class PantallaInscribirCliente extends PantallaCampos {
+    private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
+
     private final Selector<Cliente> selectorCliente;
     private final Selector<Clase> selectorClase;
 
@@ -21,6 +25,7 @@ public class PantallaInscribirCliente extends PantallaCampos {
         selectorClase = new Selector<>(
                 ServicioClase.instancia(),
                 c -> "Clase de " + (c.getTipoClase() != null ? c.getTipoClase().name() : "sin tipo")
+                        + " " + formatoHora(c.getHoraInicio()) + "-" + formatoHora(c.getHoraFin())
                         + " (" + c.getPersonasInscritas().size() + "/" + c.getCupoMaximo() + ")",
                 c -> c.getEntrenador() == entrenador
         );
@@ -54,5 +59,9 @@ public class PantallaInscribirCliente extends PantallaCampos {
 
             JOptionPane.showMessageDialog(this, "Cliente inscrito exitosamente");
         });
+    }
+
+    private static String formatoHora(LocalTime hora) {
+        return hora != null ? hora.format(FORMATO_HORA) : "Sin horario";
     }
 }
