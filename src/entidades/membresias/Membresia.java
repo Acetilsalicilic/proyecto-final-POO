@@ -1,12 +1,17 @@
 package entidades.membresias;
 
 import entidades.actividades.TipoClase;
+import servicios.Persistencia;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-public class Membresia {
+public class Membresia implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private String nombre;
     protected double costoBase;
     protected boolean incluyeCoach;
@@ -27,6 +32,7 @@ public class Membresia {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
+        Persistencia.salvarTodo();
     }
 
     public double getDescuentoTemporada() {
@@ -39,6 +45,7 @@ public class Membresia {
 
     public void setIncluyeCoach(boolean incluyeCoach) {
         this.incluyeCoach = incluyeCoach;
+        Persistencia.salvarTodo();
     }
 
     public double getCostoBase() {
@@ -47,9 +54,11 @@ public class Membresia {
 
     public void setCostoBase(double costoBase) {
         this.costoBase = costoBase;
+        Persistencia.salvarTodo();
     }
 
     public void setDescuentoTemporada(double descuentoTemporada) {
         this.descuentoTemporada = descuentoTemporada;
+        Persistencia.salvarTodo();
     }
 }

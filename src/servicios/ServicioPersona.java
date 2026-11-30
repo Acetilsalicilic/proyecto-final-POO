@@ -28,7 +28,7 @@ public class ServicioPersona implements IServicio<Persona>, ISuscriptor {
 
     @Override
     public List<Persona> getTodos() {
-        return lista;
+        return new ArrayList<>(lista); // copia, no la lista viva
     }
 
     @Override

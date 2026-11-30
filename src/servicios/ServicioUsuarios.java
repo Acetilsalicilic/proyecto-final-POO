@@ -43,7 +43,12 @@ public class ServicioUsuarios implements IServicio<Usuario> {
 
     @Override
     public List<Usuario> getTodos() {
-        return lista;
+        return new ArrayList<>(lista); // copia, no la lista viva
+    }
+
+    /** Copia del mapa Usuario->Persona (no la referencia interna). */
+    public Map<Usuario, Persona> getMappings() {
+        return new HashMap<>(mappings);
     }
 
     @Override
@@ -55,6 +60,19 @@ public class ServicioUsuarios implements IServicio<Usuario> {
         lista.add(e);
         mappings.put(e, p);
         notificarTodos();
+        Persistencia.salvarTodo();
+    }
+
+    /** Inicialización (p. ej. al recargar de disco): reemplaza contenido sin disparar guardado. */
+    public void inicializar(List<Usuario> usuarios, Map<Usuario, Persona> mapeo) {
+        lista.clear();
+        if (usuarios != null) lista.addAll(usuarios);
+        mappings.clear();
+        if (mapeo != null) mappings.putAll(mapeo);
+    }
+
+    public void salvar() {
+        Persistencia.salvarTodo();
     }
 
     @Override
@@ -70,5 +88,6 @@ public class ServicioUsuarios implements IServicio<Usuario> {
     @Override
     public void notificarTodos() {
         subs.forEach(ISuscriptor::notificar);
+        Persistencia.salvarTodo();
     }
 }

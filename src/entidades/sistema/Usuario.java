@@ -1,11 +1,17 @@
 package entidades.sistema;
 
+import servicios.Persistencia;
+
+import java.io.Serial;
+import java.io.Serializable;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.Objects;
 
-public class Usuario {
+public class Usuario implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private String nombreUsuario;
     private String passwd;
 
@@ -15,14 +21,21 @@ public class Usuario {
 
     public void setNombreUsuario(String nombreUsuario) {
         this.nombreUsuario = nombreUsuario;
+        Persistencia.salvarTodo();
     }
 
     public String getPasswd() {
         return passwd;
     }
 
+    public void setRawPasswd(String passwd) {
+        this.passwd = passwd;
+        Persistencia.salvarTodo();
+    }
+
     public void setPasswd(String passwd) {
         this.passwd = hash(passwd);
+        Persistencia.salvarTodo();
     }
 
     public Usuario(String nombreUsuario, String passwd) {

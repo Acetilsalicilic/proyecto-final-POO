@@ -17,13 +17,24 @@ public class ServicioEspacios implements IServicio<Espacio> {
 
     @Override
     public List<Espacio> getTodos() {
-        return lista;
+        return new ArrayList<>(lista);
     }
 
     @Override
     public void agregar(Espacio e) {
         lista.add(e);
         notificarTodos();
+        Persistencia.salvarTodo();
+    }
+
+    /** Inicialización (p. ej. al recargar de disco): reemplaza contenido sin disparar guardado. */
+    public void inicializar(List<Espacio> elementos) {
+        lista.clear();
+        if (elementos != null) lista.addAll(elementos);
+    }
+
+    public void salvar() {
+        Persistencia.salvarTodo();
     }
 
     @Override
@@ -39,5 +50,6 @@ public class ServicioEspacios implements IServicio<Espacio> {
     @Override
     public void notificarTodos() {
         subs.forEach(ISuscriptor::notificar);
+        Persistencia.salvarTodo();
     }
 }

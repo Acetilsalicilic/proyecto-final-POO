@@ -1,6 +1,13 @@
 package entidades.membresias;
 
-public class MembresiaCliente {
+import servicios.Persistencia;
+
+import java.io.Serial;
+import java.io.Serializable;
+
+public class MembresiaCliente implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private Membresia membresia;
     private PlazoPago plazoPago;
 
@@ -18,5 +25,5 @@ public class MembresiaCliente {
     }
 
     public Membresia getMembresia() { return membresia; }
-    public void setMembresia(Membresia m) { this.membresia = m; }
+    public void setMembresia(Membresia m) { this.membresia = m; Persistencia.salvarTodo(); }
 }

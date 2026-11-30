@@ -3,11 +3,16 @@ import Calendario.*;
 import entidades.personas.*; 
 import entidades.personas.empleados.*;
 
+import servicios.Persistencia;
+
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 
 
 public class Gimnasio extends Espacio {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private List <String> areasDisponibles;
     private List <Coach> entrenadoresEnTurno;
 
@@ -27,6 +32,7 @@ public class Gimnasio extends Espacio {
 
     public void agregarArea(String area){
         areasDisponibles.add(area);
+        Persistencia.salvarTodo();
     }
 
     public List<String> getAreasDiponibles(){
@@ -56,16 +62,18 @@ public class Gimnasio extends Espacio {
         return true;
     }
 
-    public void registrarEntrenadorTurno(Coach entrenador){ 
-        if (!entrenadoresEnTurno.contains(entrenador)){ 
+    public void registrarEntrenadorTurno(Coach entrenador){
+        if (!entrenadoresEnTurno.contains(entrenador)){
             entrenadoresEnTurno.add(entrenador);
-            System.out.println("Coach " + entrenador.getNombre() + " ingresó a su turno de supervisión."); 
-        } 
+            System.out.println("Coach " + entrenador.getNombre() + " ingresó a su turno de supervisión.");
+            Persistencia.salvarTodo();
+        }
     }
 
-    public void retirarEntrenadorTurno(Coach entrenador){ 
+    public void retirarEntrenadorTurno(Coach entrenador){
         entrenadoresEnTurno.remove(entrenador);
         System.out.println("Coach " + entrenador.getNombre() + " concluyó su turno en el gimnasio.");
+        Persistencia.salvarTodo();
     }
 
     public boolean haySupervisionSuficiente(){ 

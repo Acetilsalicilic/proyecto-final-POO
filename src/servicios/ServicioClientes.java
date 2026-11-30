@@ -17,13 +17,24 @@ public class ServicioClientes implements IServicio<Cliente> {
 
     @Override
     public List<Cliente> getTodos() {
-        return lista;
+        return new ArrayList<>(lista);
     }
 
     @Override
     public void agregar(Cliente e) {
         lista.add(e);
         notificarTodos();
+        Persistencia.salvarTodo();
+    }
+
+    /** Inicialización (p. ej. al recargar de disco): reemplaza contenido sin disparar guardado. */
+    public void inicializar(List<Cliente> elementos) {
+        lista.clear();
+        if (elementos != null) lista.addAll(elementos);
+    }
+
+    public void salvar() {
+        Persistencia.salvarTodo();
     }
 
     @Override
@@ -39,5 +50,6 @@ public class ServicioClientes implements IServicio<Cliente> {
     @Override
     public void notificarTodos() {
         subs.forEach(ISuscriptor::notificar);
+        Persistencia.salvarTodo();
     }
 }

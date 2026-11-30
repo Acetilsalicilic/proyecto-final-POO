@@ -1,8 +1,13 @@
 package Espacios;
 import Calendario.*;
 import entidades.personas.*;
+import servicios.Persistencia;
+
+import java.io.Serial;
 
 public class EspacioSpinning extends SalasEspeciales {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private int numeroBicicletas;
     private int bicicletasOcupadas;
 
@@ -49,14 +54,16 @@ public class EspacioSpinning extends SalasEspeciales {
     public boolean ocuparBicicleta() {
         if (getBicicletasOcupadas() < getNumeroBicicletas()-1) {
             bicicletasOcupadas++;
+            Persistencia.salvarTodo();
             return true;
         }
-        
+
         return false;
     }
 
     public void liberarBicicletas() {
         this.bicicletasOcupadas = 0;
+        Persistencia.salvarTodo();
     }
 
     

@@ -3,3 +3,4 @@ src/test
 .idea
 *.iml
 src/TestGUI.java
+data/

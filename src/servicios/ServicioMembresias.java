@@ -17,7 +17,7 @@ public class ServicioMembresias implements IServicio<Membresia> {
 
     @Override
     public List<Membresia> getTodos() {
-        return membresias;
+        return new ArrayList<>(membresias);
     }
 
     // Observer
@@ -25,6 +25,17 @@ public class ServicioMembresias implements IServicio<Membresia> {
     public void agregar(Membresia e) {
         membresias.add(e);
         notificarTodos();
+        Persistencia.salvarTodo();
+    }
+
+    /** Inicialización (p. ej. al recargar de disco): reemplaza contenido sin disparar guardado. */
+    public void inicializar(List<Membresia> elementos) {
+        membresias.clear();
+        if (elementos != null) membresias.addAll(elementos);
+    }
+
+    public void salvar() {
+        Persistencia.salvarTodo();
     }
 
     @Override
@@ -41,5 +52,6 @@ public class ServicioMembresias implements IServicio<Membresia> {
     public void notificarTodos() {
         System.err.println("Notificando a todos los subs");
         subs.forEach(ISuscriptor::notificar);
+        Persistencia.salvarTodo();
     }
 }

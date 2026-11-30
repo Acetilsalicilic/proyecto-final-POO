@@ -4,7 +4,9 @@ import entidades.actividades.TipoClase;
 import entidades.personas.empleados.Administrador;
 import entidades.personas.empleados.Entrenador;
 import entidades.sistema.Usuario;
+import servicios.Persistencia;
 import servicios.ServicioAdministrador;
+import servicios.ServicioPersona;
 import servicios.ServicioEntrenador;
 import servicios.ServicioEspacios;
 import servicios.ServicioUsuarios;
@@ -15,7 +17,16 @@ import java.time.LocalTime;
 
 public class Principal {
 	public static void main(String... args) {
-		// Configurar los servicios
+		// *******************
+		// Cargar estado persistido (archivo único serializado), si existe
+		// *******************
+		boolean hayDatos = Persistencia.cargarTodo();
+
+		// Red de seguridad: guardar al salir
+		Runtime.getRuntime().addShutdownHook(new Thread(Persistencia::salvarTodo));
+
+		// Configurar los servicios (semilla inicial SOLO si no había datos guardados)
+		if (!hayDatos) {
 		Administrador admin = new Administrador("default");
 		ServicioAdministrador.getInstance().agregar(admin);
 		ServicioUsuarios.instancia().agregar(
@@ -51,6 +62,10 @@ public class Principal {
 				new EspacioSpinning("Espacio de Spinning", 50,
 						new Horario(LocalTime.of(3, 0), LocalTime.of(20, 0), LocalDate.now()))
 		);
+		} // fin semilla inicial
+
+		// Reconstruir lista derivada de personas
+		ServicioPersona.getInstance().notificar();
 
 		// *******************
 		// Iniciar la interfaz

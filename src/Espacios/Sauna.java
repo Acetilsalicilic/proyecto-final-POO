@@ -1,7 +1,12 @@
 package Espacios;
 import Calendario.*;
+import servicios.Persistencia;
+
+import java.io.Serial;
 
 public abstract class Sauna extends Espacio {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private double temperaturaActual;
     private static double temperaturaMaxima = 80;
     private static double tiempoMax = 20;
@@ -14,7 +19,8 @@ public abstract class Sauna extends Espacio {
     public void setTemperaturaActual(double temperatura){
         if (temperatura <= temperaturaMaxima){ 
             this.temperaturaActual = temperatura; 
-            System.out.println("Temperatura ajustada a " + temperatura + "°C"); 
+            System.out.println("Temperatura ajustada a " + temperatura + "°C");
+            Persistencia.salvarTodo();
         }else{
             System.out.println("No se puede superar la temperatura máxima de " + temperaturaMaxima + "°C");
         }

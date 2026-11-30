@@ -3,8 +3,13 @@ package Espacios;
 import Calendario.*;
 import entidades.personas.*;
 import entidades.personas.empleados.*;
+import servicios.Persistencia;
+
+import java.io.Serial;
 
 public class Alberca extends Espacio {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private double temperaturaAgua;
     private static int capacidadAlberca=20;  
 
@@ -19,7 +24,8 @@ public class Alberca extends Espacio {
     }
 
     public void setTemperaturaAgua(double temperaturaAgua){ 
-        this.temperaturaAgua = temperaturaAgua; 
+        this.temperaturaAgua = temperaturaAgua;
+        Persistencia.salvarTodo();
     } 
 
     @Override 

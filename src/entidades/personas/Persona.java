@@ -4,11 +4,17 @@ import entidades.actividades.Clase;
 import entidades.membresias.Membresia;
 import entidades.membresias.MembresiaCliente;
 import entidades.personas.empleados.Coach;
+import servicios.Persistencia;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
 
-public abstract class Persona {
+public abstract class Persona implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     protected String nombre;
     protected MembresiaCliente membresia;
     protected Coach coach;
@@ -31,6 +37,7 @@ public abstract class Persona {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
+        Persistencia.salvarTodo();
     }
 
     public MembresiaCliente getMembresia() {
@@ -39,6 +46,7 @@ public abstract class Persona {
 
     public void setMembresia(MembresiaCliente membresia) {
         this.membresia = membresia;
+        Persistencia.salvarTodo();
     }
 
     public Coach getCoach() {
@@ -47,6 +55,7 @@ public abstract class Persona {
 
     public void setCoach(Coach coach) {
         this.coach = coach;
+        Persistencia.salvarTodo();
     }
 
     public Set<Clase> getClasesInscritas() {
@@ -55,5 +64,6 @@ public abstract class Persona {
 
     public void setClasesInscritas(Set<Clase> clasesInscritas) {
         this.clasesInscritas = clasesInscritas;
+        Persistencia.salvarTodo();
     }
 }

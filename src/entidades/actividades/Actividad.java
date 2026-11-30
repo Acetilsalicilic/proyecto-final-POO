@@ -1,8 +1,14 @@
 package entidades.actividades;
 
+import servicios.Persistencia;
+
+import java.io.Serial;
+import java.io.Serializable;
 import java.time.LocalTime;
 
-public abstract class Actividad {
+public abstract class Actividad implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
     protected String nombre;
     protected LocalTime horaInicio;
     protected LocalTime horaFin;
@@ -35,10 +41,12 @@ public abstract class Actividad {
 
     public void setHoraInicio(LocalTime nuevaHora) {
         this.horaInicio = nuevaHora;
+        Persistencia.salvarTodo();
     }
 
     public void setHoraFin(LocalTime nuevaHora) {
         this.horaFin = nuevaHora;
+        Persistencia.salvarTodo();
     }
 
     public boolean seEmpalmaCon(Actividad otraActividad) {

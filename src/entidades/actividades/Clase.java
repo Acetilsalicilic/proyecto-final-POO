@@ -2,12 +2,16 @@ package entidades.actividades;
 
 import entidades.personas.Persona;
 import entidades.personas.empleados.Entrenador;
+import servicios.Persistencia;
 
+import java.io.Serial;
 import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.Set;
 
 public class Clase extends Actividad {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private final Set<Persona> personasInscritas = new HashSet<>();
     private TipoClase tipoClase;
     private int cupoMaximo;
@@ -75,6 +79,7 @@ public class Clase extends Actividad {
         if (persona != null && getPersonasInscritas().remove(persona)) {
             persona.getClasesInscritas().remove(this);
             System.out.println("Inscripción cancelada para " + persona.getNombre());
+            Persistencia.salvarTodo();
             return true;
         }
         return false;
@@ -86,5 +91,6 @@ public class Clase extends Actividad {
 
         personasInscritas.add(persona);
         persona.getClasesInscritas().add(this);
+        Persistencia.salvarTodo();
     }
 }

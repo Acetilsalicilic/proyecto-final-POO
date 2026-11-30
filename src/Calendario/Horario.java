@@ -2,13 +2,18 @@ package Calendario;
 
 import entidades.actividades.Actividad;
 import entidades.actividades.Clase;
+import servicios.Persistencia;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Horario{
+public class Horario implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private LocalTime horaApertura;
     private LocalTime horaCierre;
     private LocalDate fecha;
@@ -47,6 +52,7 @@ public class Horario{
 
         getClasesAgendadas().add(nuevaClase);
         System.out.println("Clase '" + nuevaClase.getNombre() + "' agendada exitosamente.");
+        Persistencia.salvarTodo();
         return true;
     }
 
@@ -57,6 +63,7 @@ public class Horario{
         }
         getMantenimientosAgendados().add(nuevoMant);
         System.out.println("Mantenimiento agendado exitosamente.");
+        Persistencia.salvarTodo();
         return true;
     }
 

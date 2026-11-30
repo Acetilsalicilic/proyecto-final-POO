@@ -1,7 +1,12 @@
 package Espacios;
 import Calendario.*;
-import entidades.personas.*;;
+import entidades.personas.*;
+
+import java.io.Serial;
+
 public class SaunaIndividual extends Sauna {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private static int contador=0;
     private int idSauna;
 
@@ -13,6 +18,11 @@ public class SaunaIndividual extends Sauna {
 
     public int getId(){
         return idSauna;
+    }
+
+    /** Re-sincroniza el contador estático (no se serializa) tras recargar de disco. */
+    public static void resincronizarContador(int maxId){
+        if (maxId > contador) contador = maxId;
     }
 
     @Override 

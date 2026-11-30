@@ -2,8 +2,13 @@ package Espacios;
 import Calendario.*;
 import entidades.personas.*;
 import entidades.personas.empleados.*;
+import servicios.Persistencia;
+
+import java.io.Serial;
 
 public class EspacioBox extends SalasEspeciales {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private boolean ringDisponible;
 
     public EspacioBox(String name, int capacidad, Horario horario){
@@ -50,6 +55,7 @@ public class EspacioBox extends SalasEspeciales {
 
     public void setRingDisponible(boolean ringDisponible) {
         this.ringDisponible = ringDisponible;
+        Persistencia.salvarTodo();
     }
     
 }

@@ -3,11 +3,16 @@ package Espacios;
 import Calendario.*;
 import entidades.personas.*;
 import entidades.personas.empleados.*;
+import servicios.Persistencia;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
 
-public abstract class Espacio {
+public abstract class Espacio implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private String nombre;
     private int capacidad;
 
@@ -40,10 +45,12 @@ public abstract class Espacio {
 
     public void agregarPersona(Persona persona){
         getPersonasPresentes().add(persona);
+        Persistencia.salvarTodo();
     }
 
     public void setEstado(Disponibilidad estado){
         this.estado=estado;
+        Persistencia.salvarTodo();
     }
 
     public Set<Persona> getPersonasPresentes() {
@@ -52,6 +59,7 @@ public abstract class Espacio {
 
     public void eliminarPersona(Persona persona){
         personasPresentes.remove(persona);
+        Persistencia.salvarTodo();
     }
 
     public boolean contienePersona(Persona persona){

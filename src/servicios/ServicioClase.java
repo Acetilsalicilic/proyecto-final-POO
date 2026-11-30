@@ -19,7 +19,7 @@ public class ServicioClase implements IServicio<Clase> {
 
     @Override
     public List<Clase> getTodos() {
-        return lista;
+        return new ArrayList<>(lista);
     }
 
     public List<Clase> getClasesDe(Entrenador entrenador) {
@@ -40,6 +40,17 @@ public class ServicioClase implements IServicio<Clase> {
     public void agregar(Clase e) {
         lista.add(e);
         notificarTodos();
+        Persistencia.salvarTodo();
+    }
+
+    /** Inicialización (p. ej. al recargar de disco): reemplaza contenido sin disparar guardado. */
+    public void inicializar(List<Clase> elementos) {
+        lista.clear();
+        if (elementos != null) lista.addAll(elementos);
+    }
+
+    public void salvar() {
+        Persistencia.salvarTodo();
     }
 
     @Override
@@ -55,5 +66,6 @@ public class ServicioClase implements IServicio<Clase> {
     @Override
     public void notificarTodos() {
         subs.forEach(ISuscriptor::notificar);
+        Persistencia.salvarTodo();
     }
 }

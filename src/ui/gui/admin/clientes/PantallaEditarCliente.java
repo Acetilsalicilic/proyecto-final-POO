@@ -30,7 +30,7 @@ public class PantallaEditarCliente extends PantallaCampos {
         addBoton("Guardar", () -> {
             String nombre = getCampoTexto(etiquetas[0]).getText();
             Membresia membresia = selectorMembresia.getSeleccionado().get();
-            Coach coach = selectorCoach.getSeleccionado().get();
+            Coach coach = selectorCoach.getSeleccionado().orElse(null);
 
             cliente.setNombre(nombre);
             cliente.getMembresia().setMembresia(membresia);
@@ -50,6 +50,6 @@ public class PantallaEditarCliente extends PantallaCampos {
     private void asignarValores () {
         setTextoCampo(etiquetas[0], cliente.getNombre());
         selectorMembresia.setSelectedItem(cliente.getMembresia().getMembresia().getNombre());
-        selectorCoach.setSelectedItem(cliente.getCoach());
+        selectorCoach.setSelectedItem(cliente.getCoach() == null ? null : cliente.getCoach().getNombre());
     }
 }
