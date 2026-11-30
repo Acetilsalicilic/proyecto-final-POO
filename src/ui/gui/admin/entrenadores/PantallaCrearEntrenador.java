@@ -6,16 +6,27 @@ import servicios.ServicioEntrenador;
 import ui.gui.componentes.PantallaCampos;
 
 import javax.swing.*;
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
+/** Formulario heredado: mantiene el alta directa permitiendo varios tipos. */
 public class PantallaCrearEntrenador extends PantallaCampos {
-    private final JComboBox<TipoClase> selectorTipoClase;
+    private final List<JCheckBox> tiposClase = new ArrayList<>();
 
     public PantallaCrearEntrenador(int ancho) {
         super(ancho);
 
         addCampoTexto("Nombre");
-        selectorTipoClase = new JComboBox<>(TipoClase.values());
-        addFila("Tipo de clase", selectorTipoClase);
+        JPanel panelTipos = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        panelTipos.add(new JLabel("Tipos de clase que imparte:"));
+        for (TipoClase tipo : TipoClase.values()) {
+            JCheckBox check = new JCheckBox(tipo.name());
+            check.putClientProperty("tipoClase", tipo);
+            tiposClase.add(check);
+            panelTipos.add(check);
+        }
+        addFila(panelTipos);
 
         addBoton("Registrar entrenador", () -> {
             String nombre = getCampoTexto("Nombre").getText().trim();
@@ -25,15 +36,17 @@ public class PantallaCrearEntrenador extends PantallaCampos {
                 return;
             }
 
-            TipoClase tipoClase = (TipoClase) selectorTipoClase.getSelectedItem();
-            if (tipoClase == null) {
-                JOptionPane.showMessageDialog(this, "Error: No se ha seleccionado un tipo de clase");
+            List<TipoClase> seleccionados = new ArrayList<>();
+            for (JCheckBox check : tiposClase) {
+                if (check.isSelected())
+                    seleccionados.add((TipoClase) check.getClientProperty("tipoClase"));
+            }
+            if (seleccionados.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Error: Selecciona al menos un tipo de clase");
                 return;
             }
 
-            Entrenador nuevo = new Entrenador(nombre, tipoClase);
-
-            ServicioEntrenador.instancia().agregar(nuevo);
+            ServicioEntrenador.instancia().agregar(new Entrenador(nombre, seleccionados));
             JOptionPane.showMessageDialog(this, "Entrenador registrado exitosamente");
         });
     }

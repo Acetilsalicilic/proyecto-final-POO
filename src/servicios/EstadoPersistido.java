@@ -8,6 +8,8 @@ import entidades.personas.Persona;
 import entidades.personas.empleados.Administrador;
 import entidades.personas.empleados.Coach;
 import entidades.personas.empleados.Entrenador;
+import entidades.personas.empleados.Servicio;
+import entidades.sistema.RegistroLogin;
 import entidades.sistema.Usuario;
 
 import java.io.Serial;
@@ -35,9 +37,11 @@ public class EstadoPersistido implements Serializable {
     public List<Cliente> clientes = new ArrayList<>();
     public List<Coach> coachs = new ArrayList<>();
     public List<Entrenador> entrenadores = new ArrayList<>();
+    public List<Servicio> personalMantenimiento = new ArrayList<>();
     public List<Clase> clases = new ArrayList<>();
     public List<Espacio> espacios = new ArrayList<>();
     public List<Membresia> membresias = new ArrayList<>();
     public List<Usuario> usuarios = new ArrayList<>();
     public Map<Usuario, Persona> mapeoUsuarios = new HashMap<>();
+    public List<RegistroLogin> historialLogins = new ArrayList<>();
 }

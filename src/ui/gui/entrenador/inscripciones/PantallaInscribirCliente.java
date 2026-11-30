@@ -25,6 +25,7 @@ public class PantallaInscribirCliente extends PantallaCampos {
         selectorClase = new Selector<>(
                 ServicioClase.instancia(),
                 c -> "Clase de " + (c.getTipoClase() != null ? c.getTipoClase().name() : "sin tipo")
+                        + " [" + (c.getFecha() != null ? c.getFecha() : "Sin fecha") + "]"
                         + " " + formatoHora(c.getHoraInicio()) + "-" + formatoHora(c.getHoraFin())
                         + " (" + c.getPersonasInscritas().size() + "/" + c.getCupoMaximo() + ")",
                 c -> c.getEntrenador() == entrenador

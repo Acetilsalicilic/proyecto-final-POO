@@ -104,17 +104,20 @@ public final class Persistencia {
                 ServicioAdministrador.getInstance().inicializar(s.administradores);
                 ServicioCoach.instancia().inicializar(s.coachs);
                 ServicioEntrenador.instancia().inicializar(s.entrenadores);
+                ServicioPersonal.instancia().inicializar(s.personalMantenimiento);
                 ServicioClientes.instancia().inicializar(s.clientes);
                 ServicioClase.instancia().inicializar(s.clases);
                 ServicioEspacios.instancia().inicializar(s.espacios);
                 ServicioMembresias.instancia().inicializar(s.membresias);
                 ServicioUsuarios.instancia().inicializar(s.usuarios, s.mapeoUsuarios);
+                ServicioHistorialLogins.instancia().inicializar(s.historialLogins);
             } finally {
                 cargando = false;
             }
 
             // No persistido / derivado:
             ServicioPersona.getInstance().notificar();   // reconstruye lista derivada
+            ServicioEmpleados.getInstance().notificar(); // idem, incluye mantenimiento
             resyncSaunaContadores(s.espacios);           // static contador no se serializa
             return true;
         }
@@ -128,11 +131,13 @@ public final class Persistencia {
         s.clientes = new ArrayList<>(ServicioClientes.instancia().getTodos());
         s.coachs = new ArrayList<>(ServicioCoach.instancia().getTodos());
         s.entrenadores = new ArrayList<>(ServicioEntrenador.instancia().getTodos());
+        s.personalMantenimiento = new ArrayList<>(ServicioPersonal.instancia().getTodos());
         s.clases = new ArrayList<>(ServicioClase.instancia().getTodos());
         s.espacios = new ArrayList<>(ServicioEspacios.instancia().getTodos());
         s.membresias = new ArrayList<>(ServicioMembresias.instancia().getTodos());
         s.usuarios = new ArrayList<>(ServicioUsuarios.instancia().getTodos());
         s.mapeoUsuarios = new HashMap<>(ServicioUsuarios.instancia().getMappings());
+        s.historialLogins = new ArrayList<>(ServicioHistorialLogins.instancia().getTodos());
         return s;
     }
 

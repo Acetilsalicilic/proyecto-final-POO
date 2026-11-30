@@ -9,6 +9,7 @@ import ui.gui.GUI;
 import ui.gui.componentes.Pantalla;
 
 import javax.swing.*;
+import java.util.stream.Collectors;
 
 public class PantallaInfoEntrenador extends Pantalla implements ISuscriptor {
     private final Entrenador entrenador;
@@ -36,10 +37,11 @@ public class PantallaInfoEntrenador extends Pantalla implements ISuscriptor {
     }
 
     private void actualizar() {
-        TipoClase tipo = entrenador.getTipoClase();
+        String tipos = entrenador.getTiposClase().stream()
+                .map(TipoClase::name).collect(Collectors.joining(", "));
 
         nombre.setText("Entrenador: " + entrenador.getNombre());
-        tipoClase.setText("Tipo de clase: " + (tipo != null ? tipo.name() : "Sin tipo"));
+        tipoClase.setText("Tipos de clase: " + (tipos.isEmpty() ? "Sin tipos asignados" : tipos));
         cantidadClases.setText("Clases creadas: " + ServicioClase.instancia().getClasesDe(entrenador).size());
     }
 

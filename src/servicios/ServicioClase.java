@@ -29,10 +29,16 @@ public class ServicioClase implements IServicio<Clase> {
     }
 
     public boolean existeEmpalme(Clase nueva, Entrenador entrenador) {
+        return existeEmpalme(nueva, entrenador, null);
+    }
+
+    /** Comprueba empalmes ignorando {@code excluida} (útil al editar esa clase). */
+    public boolean existeEmpalme(Clase nueva, Entrenador entrenador, Clase excluida) {
         if (nueva == null || nueva.getEntrenador() != entrenador)
             return false;
 
         return getClasesDe(entrenador).stream()
+                .filter(c -> c != excluida)
                 .anyMatch(c -> c.seEmpalmaCon(nueva));
     }
 

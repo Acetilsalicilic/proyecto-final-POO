@@ -39,6 +39,11 @@ public abstract class Espacio implements Serializable {
         return nombre;
     }
 
+    public void setNombreEspacio(String nombre){
+        this.nombre = nombre;
+        Persistencia.salvarTodo();
+    }
+
     public Disponibilidad getEstado(){
         return estado;
     }
@@ -70,8 +75,21 @@ public abstract class Espacio implements Serializable {
         return capacidad; 
     }
 
+    /** La capacidad nunca puede bajar del número de personas presentes. */
+    public void setCapacidad(int capacidad){
+        if (capacidad < personasPresentes.size())
+            throw new IllegalArgumentException("La capacidad no puede ser menor que las personas presentes");
+        this.capacidad = capacidad;
+        Persistencia.salvarTodo();
+    }
+
     public Horario getHorario(){
         return horario;
+    }
+
+    public void setHorario(Horario horario){
+        this.horario = horario;
+        Persistencia.salvarTodo();
     }
 
 

@@ -1,11 +1,13 @@
 import Calendario.Horario;
 import Espacios.*;
+import entidades.actividades.Clase;
 import entidades.actividades.TipoClase;
 import entidades.personas.empleados.Administrador;
 import entidades.personas.empleados.Entrenador;
 import entidades.sistema.Usuario;
 import servicios.Persistencia;
 import servicios.ServicioAdministrador;
+import servicios.ServicioClase;
 import servicios.ServicioPersona;
 import servicios.ServicioEntrenador;
 import servicios.ServicioEspacios;
@@ -14,6 +16,7 @@ import ui.gui.GUI;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 public class Principal {
 	public static void main(String... args) {
@@ -34,16 +37,26 @@ public class Principal {
 				admin
 		);
 
-		Entrenador entrenador = new Entrenador("entrenador", TipoClase.Spinning);
+		Entrenador entrenador = new Entrenador("entrenador",
+				List.of(TipoClase.Spinning, TipoClase.Box));
 		ServicioEntrenador.instancia().agregar(entrenador);
 		ServicioUsuarios.instancia().agregar(
 				new Usuario("entrenador", "entrenador"),
 				entrenador
 		);
 
+		Clase claseSemilla = new Clase(TipoClase.Spinning, 10, entrenador,
+				LocalTime.of(9, 0), LocalTime.of(10, 0), LocalDate.now());
+		ServicioClase.instancia().agregar(claseSemilla);
+		entrenador.agregarClase(claseSemilla);
+
 		// Espacio dummy para la pestaña de administrador "Espacios"
 		ServicioEspacios.instancia().agregar(
 				new SaunaComun("Sauna común", 4,
+						new Horario(LocalTime.of(8, 0), LocalTime.of(22, 0), LocalDate.now()))
+		);
+		ServicioEspacios.instancia().agregar(
+				new SaunaIndividual("Sauna individual",
 						new Horario(LocalTime.of(8, 0), LocalTime.of(22, 0), LocalDate.now()))
 		);
 		ServicioEspacios.instancia().agregar(

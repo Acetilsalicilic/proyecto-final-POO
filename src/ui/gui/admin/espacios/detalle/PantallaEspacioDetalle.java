@@ -27,6 +27,7 @@ public abstract class PantallaEspacioDetalle extends PantallaCampos {
 
     protected final Espacio espacio;
     private final Runnable enVolver;
+    private Runnable enEditar = () -> {};
 
     protected PantallaEspacioDetalle(Espacio espacio, Runnable enVolver) {
         super(ANCHO);
@@ -42,6 +43,10 @@ public abstract class PantallaEspacioDetalle extends PantallaCampos {
         addHorario(espacio.getHorario());
 
         agregarCamposEspecificos(espacio);
+
+        JButton botonEditar = new JButton("Editar detalles");
+        botonEditar.addActionListener(_ -> enEditar.run());
+        addFila(botonEditar);
 
         JButton botonVolver = new JButton("Volver");
         botonVolver.addActionListener(_ -> enVolver.run());
@@ -100,9 +105,18 @@ public abstract class PantallaEspacioDetalle extends PantallaCampos {
         hilo.start();
     }
 
+    /** Permite conectar el botón "Editar detalles" con la pantalla de edición. */
+    public void setEnEditar(Runnable enEditar) {
+        this.enEditar = enEditar != null ? enEditar : () -> {};
+    }
+
     /** Crea la vista de detalle específica para cada espacio concreto. */
     public static PantallaEspacioDetalle crearDetalle(Espacio e, Runnable enVolver) {
-        return switch (e) {
+        return crearDetalle(e, enVolver, () -> {});
+    }
+
+    public static PantallaEspacioDetalle crearDetalle(Espacio e, Runnable enVolver, Runnable enEditar) {
+        PantallaEspacioDetalle vista = switch (e) {
             case Alberca a -> new PantallaAlbercaDetalle(a, enVolver);
             case Gimnasio g -> new PantallaGimnasioDetalle(g, enVolver);
             case EspacioBox b -> new PantallaEspacioBoxDetalle(b, enVolver);
@@ -111,5 +125,7 @@ public abstract class PantallaEspacioDetalle extends PantallaCampos {
             case SaunaIndividual si -> new PantallaSaunaIndividualDetalle(si, enVolver);
             default -> throw new IllegalArgumentException("Espacio no soportado: " + e.getClass());
         };
+        vista.setEnEditar(enEditar);
+        return vista;
     }
 }

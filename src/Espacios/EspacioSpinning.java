@@ -29,7 +29,14 @@ public class EspacioSpinning extends SalasEspeciales {
         return numeroBicicletas;
     }
 
-    
+    /** El número de bicicletas nunca puede bajar de las que están ocupadas. */
+    public void setNumeroBicicletas(int numeroBicicletas){
+        if (numeroBicicletas < bicicletasOcupadas)
+            throw new IllegalArgumentException("Las bicicletas no pueden bajar de las ocupadas");
+        this.numeroBicicletas = numeroBicicletas;
+        Persistencia.salvarTodo();
+    }
+
     
     @Override
     public boolean puedeIngresar(Persona persona) {

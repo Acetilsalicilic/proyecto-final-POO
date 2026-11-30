@@ -34,11 +34,18 @@ public class PantallaLista extends Pantalla {
         addCard(pantallaEditar, EDITAR);
     }
     public void addEnEditar(Consumer<Object> enEditar) {
-        botonEditar.addActionListener(_ -> {
-            var modelo = (ModeloTabla<?>) tabla.getModel();
-            var obj = modelo.getRow(tabla.getSelectedRow());
-            enEditar.accept(obj);
+        if (botonEditar == null)
+            return;
 
+        botonEditar.addActionListener(_ -> {
+            int fila = tabla.getSelectedRow();
+            if (fila < 0) {
+                JOptionPane.showMessageDialog(this, "Selecciona un elemento de la lista primero");
+                return;
+            }
+
+            var modelo = (ModeloTabla<?>) tabla.getModel();
+            enEditar.accept(modelo.getRow(fila));
         });
     }
 }

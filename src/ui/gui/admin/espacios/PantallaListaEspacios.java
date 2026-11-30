@@ -14,6 +14,7 @@ public class PantallaListaEspacios extends PantallaLista {
 
     private final JComboBox<Espacio> comboEspacios = new JComboBox<>();
     private PantallaEspacioDetalle detalleActual;
+    private PantallaEditarEspacio editor;
 
     public PantallaListaEspacios() {
         ModeloTabla<Espacio> modelo = new ModeloTabla<>(
@@ -30,7 +31,7 @@ public class PantallaListaEspacios extends PantallaLista {
         );
         super(new JTable(modelo), false);
 
-        // Selector de espacio + botón para ver el detalle específico
+        // Selector de espacio + acciones sobre el espacio elegido
         comboEspacios.setRenderer((list, value, index, isSelected, cellHasFocus) -> {
             JLabel l = new JLabel(value != null ? value.getNombreEspacio() : "");
             if (isSelected) {
@@ -44,10 +45,17 @@ public class PantallaListaEspacios extends PantallaLista {
         JButton botonVerDetalles = new JButton("Ver detalles");
         botonVerDetalles.addActionListener(_ -> abrirDetalle());
 
+        JButton botonEditar = new JButton("Editar detalles");
+        botonEditar.addActionListener(_ -> abrirEditor());
+
         JPanel panelSeleccion = new JPanel();
         panelSeleccion.add(comboEspacios);
         panelSeleccion.add(botonVerDetalles);
+        panelSeleccion.add(botonEditar);
         addComponente(panelSeleccion);
+
+        editor = new PantallaEditarEspacio(() -> cardLayout.show(this, PRINCIPAL));
+        addCard(editor, EDITAR);
 
         // Refrescar combo (todos los espacios concretos) cuando cambia el servicio
         rellenarCombo();
@@ -65,17 +73,33 @@ public class PantallaListaEspacios extends PantallaLista {
         }
     }
 
+    private Espacio seleccionado() {
+        return (Espacio) comboEspacios.getSelectedItem();
+    }
+
     private void abrirDetalle() {
-        Espacio seleccionado = (Espacio) comboEspacios.getSelectedItem();
+        Espacio seleccionado = seleccionado();
         if (seleccionado == null) return;
 
         if (detalleActual != null) {
             remove(detalleActual);
         }
-        detalleActual = PantallaEspacioDetalle.crearDetalle(seleccionado, () -> cardLayout.show(this, PRINCIPAL));
+        detalleActual = PantallaEspacioDetalle.crearDetalle(
+                seleccionado,
+                () -> cardLayout.show(this, PRINCIPAL),
+                this::abrirEditor);
         addCard(detalleActual, DETALLE);
         cardLayout.show(this, DETALLE);
         revalidate();
         repaint();
+    }
+
+    /** Abre directamente el formulario de edición del espacio seleccionado. */
+    public void abrirEditor() {
+        Espacio seleccionado = seleccionado();
+        if (seleccionado == null) return;
+
+        editor.editarEspacio(seleccionado);
+        cardLayout.show(this, EDITAR);
     }
 }

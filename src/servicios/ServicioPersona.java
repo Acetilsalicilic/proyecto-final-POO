@@ -17,7 +17,8 @@ public class ServicioPersona implements IServicio<Persona>, ISuscriptor {
         servicios = List.of(
                 ServicioCoach.instancia(),
                 ServicioEntrenador.instancia(),
-                ServicioAdministrador.getInstance()
+                ServicioAdministrador.getInstance(),
+                ServicioPersonal.instancia()
         );
 
         // Suscribirse a todos lados

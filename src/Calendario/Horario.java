@@ -37,6 +37,22 @@ public class Horario implements Serializable {
     public LocalDate getFecha(){ 
         return fecha; 
     }
+
+    public void setHoraApertura(LocalTime horaApertura){
+        this.horaApertura = horaApertura;
+        Persistencia.salvarTodo();
+    }
+
+    public void setHoraCierre(LocalTime horaCierre){
+        this.horaCierre = horaCierre;
+        Persistencia.salvarTodo();
+    }
+
+    public void setFecha(LocalDate fecha){
+        this.fecha = fecha;
+        Persistencia.salvarTodo();
+    }
+
     public List<Clase> getClasesAgendadas(){ 
         return clasesAgendadas; 
     }
